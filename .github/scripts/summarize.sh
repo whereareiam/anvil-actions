@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes how long each scenario of the check project took into the job summary.
+# Writes how long each scenario of the tests took into the job summary.
 set -euo pipefail
 
 {

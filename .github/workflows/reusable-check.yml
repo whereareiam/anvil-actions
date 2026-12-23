@@ -13,7 +13,7 @@ permissions:
   actions: write
 
 env:
-  # The Anvil build the check project runs on; move it forward when the actions need a newer Anvil.
+  # The Anvil build the tests run on; move it forward when the actions need a newer Anvil.
   ANVIL_VERSION: dev-76abcd5
 
 jobs:
@@ -36,7 +36,7 @@ jobs:
       - name: Lint scripts
         run: shellcheck setup/*.sh .github/scripts/*.sh
 
-  # Runs the check project with an empty cache, so the actions must download everything and save it.
+  # Runs the tests with an empty cache, so the actions must download everything and save it.
   cold:
     name: Empty cache
     runs-on: ubuntu-latest
@@ -67,11 +67,11 @@ jobs:
           exit 1
 
       - name: Run the scenarios
-        working-directory: .github/check
+        working-directory: tests
         run: ./gradlew --no-daemon anvilTest
 
       - name: Summarize
-        working-directory: .github/check
+        working-directory: tests
         run: bash "$GITHUB_WORKSPACE/.github/scripts/summarize.sh" "Empty cache"
 
       - uses: ./report
@@ -79,7 +79,7 @@ jobs:
         with:
           name: anvil-empty-cache
 
-  # Runs the check project again on the cache the first run saved.
+  # Runs the tests again on the cache the first run saved.
   warm:
     name: Saved cache
     needs: cold
@@ -111,11 +111,11 @@ jobs:
           exit 1
 
       - name: Run the scenarios
-        working-directory: .github/check
+        working-directory: tests
         run: ./gradlew --no-daemon anvilTest
 
       - name: Summarize
-        working-directory: .github/check
+        working-directory: tests
         run: bash "$GITHUB_WORKSPACE/.github/scripts/summarize.sh" "Saved cache"
 
       - uses: ./report

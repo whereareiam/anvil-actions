@@ -15,4 +15,4 @@
 ## Checks
 
 - [ ] README updated for changed inputs, outputs or behavior
-- [ ] The check project covers the change, if it changes what is cached or uploaded
+- [ ] The tests cover the change, if it changes what is cached or uploaded

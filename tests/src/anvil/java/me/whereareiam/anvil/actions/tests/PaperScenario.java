@@ -1,4 +1,4 @@
-package me.whereareiam.anvil.actions.check;
+package me.whereareiam.anvil.actions.tests;
 
 import me.whereareiam.anvil.api.model.process.Distribution;
 import me.whereareiam.anvil.api.model.process.MinecraftServer;
@@ -23,7 +23,7 @@ public final class PaperScenario implements AnvilScenarioDefinition {
 				.build();
 
 		return AnvilScenario.builder()
-				.name("anvil-actions-check")
+				.name("anvil-actions-tests")
 				.entrypoint(paper.getName())
 				.server(paper)
 				.build();
