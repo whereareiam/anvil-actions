@@ -11,7 +11,7 @@ dependencies {
 
     testRuntimeOnly(libs.junit.platform)
 
-    add("anvilRuntimeOnly", libs.anvil.protocol.mcprotocol)
+    add("anvilRuntimeOnly", anvilModules.protocol.mcprotocol)
 }
 
 anvil {
