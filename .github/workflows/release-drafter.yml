@@ -39,7 +39,7 @@ jobs:
           fi
 
       - id: drafter
-        uses: release-drafter/release-drafter@v7
+        uses: release-drafter/release-drafter@v8
         with:
           commitish: dev
           from: ${{ steps.baseline.outputs.from }}
