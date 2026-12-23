@@ -10,10 +10,10 @@ whereareiam, so they stay independent of how a project builds: they never set up
 
 | Path | Responsibility |
 |---|---|
-| `setup/` | Restores and saves Anvil's cache directory: downloads with fallback to older caches, workspaces only from the same key |
+| `setup/` | Restores and saves Anvil's cache directory: both with fallback to older caches, except workspaces in a run that saves, which start empty under a new key |
 | `report/` | Uploads test results and the console logs of failed scenarios |
 | `tests/` | The project the checks run: one Paper server that one player joins |
-| `.github/workflows/reusable-check.yml` | Lints the workflows and scripts, and runs the tests through both actions, once with an empty cache and once with the cache the first run saved |
+| `.github/workflows/reusable-check.yml` | Lints the workflows and scripts, and runs the tests through both actions, with an empty cache, with the cache the first run saved, and with that cache under a new key |
 | `README.md` | Usage, inputs and outputs of every action |
 
 Each action is a folder with an `action.yml`; logic longer than a few lines goes into a script beside it.
