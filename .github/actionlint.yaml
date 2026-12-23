@@ -1,5 +1,0 @@
-paths:
-  .github/workflows/release-drafter.yml:
-    ignore:
-      # actionlint 1.7.12 knows release-drafter@v7 without its from input.
-      - 'input "from" is not defined in action "release-drafter/release-drafter@v7"'

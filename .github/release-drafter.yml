@@ -1,7 +1,7 @@
 name-template: "$RESOLVED_VERSION"
 tag-template: "v$RESOLVED_VERSION"
 # The release drafter workflow sorts the changes by their title prefix.
-change-template: "* $TITLE ([#$NUMBER]($URL))"
+change-template: "* $CHANGE_TITLE ([$CHANGE_REFERENCE]($CHANGE_URL))"
 change-title-escapes: "\\<*_&"
 category-template: "## $TITLE"
 no-changes-template: "* No changes"
