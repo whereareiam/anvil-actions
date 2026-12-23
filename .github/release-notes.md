@@ -1,7 +1,7 @@
 ---
-version: 1.0.0
+version: 1.0.1
 ---
 
-# Anvil Actions 1.0.0 - Warm starts
+# Anvil Actions 1.0.1 - Older workspaces
 
-The first release: `setup` keeps the servers, protocol libraries, Java runtimes and prepared workspaces Anvil downloads in the GitHub Actions cache, and `report` uploads the test results and console logs of failed scenarios.
+A pull request that changes a build file now starts from the prepared workspaces of the default branch instead of downloading and preparing everything again.
