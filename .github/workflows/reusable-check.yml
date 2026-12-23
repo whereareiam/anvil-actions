@@ -123,10 +123,73 @@ jobs:
         with:
           name: anvil-saved-cache
 
+  # Runs the tests under a new key, as after a change to the key files. A run that only reads starts from what the
+  # first run saved; one that saves takes the older downloads but no older workspaces.
+  older:
+    name: Older cache
+    needs: cold
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Set up a run that saves
+        uses: ./setup
+        with:
+          cache: read-write
+          key-prefix: check-${{ github.run_id }}-${{ github.run_attempt }}
+          key-files: README.md
+
+      - name: Expect older downloads and no workspaces
+        run: |
+          [[ -d ~/.anvil/distributions ]] || { echo "::error::The run that saves did not start from the older downloads"; exit 1; }
+          [[ ! -e ~/.anvil/workspaces ]] || { echo "::error::The run that saves restored older workspaces"; exit 1; }
+          rm -r ~/.anvil
+
+      - name: Set up a run that only reads
+        id: setup
+        uses: ./setup
+        with:
+          cache: read-only
+          key-prefix: check-${{ github.run_id }}-${{ github.run_attempt }}
+          key-files: AGENTS.md
+
+      - name: Expect older downloads and workspaces
+        env:
+          HIT: ${{ steps.setup.outputs.workspaces-hit }}
+        run: |
+          [[ "$HIT" != true ]] || { echo "::error::The run reports older workspaces as those of its own key"; exit 1; }
+          for directory in distributions workspaces; do
+            [[ -d ~/.anvil/$directory ]] || { echo "::error::The run that only reads did not restore older $directory"; exit 1; }
+          done
+
+      - name: Run the scenarios
+        working-directory: tests
+        run: ./gradlew --no-daemon anvilTest
+
+      - name: Summarize
+        working-directory: tests
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/summarize.sh" "Older cache"
+
+      - uses: ./report
+        if: failure()
+        with:
+          name: anvil-older-cache
+
   # The caches of a check are only needed by the check itself.
   clean:
     name: Remove the check's caches
-    needs: [cold, warm]
+    needs: [cold, warm, older]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -79,8 +79,8 @@ runs:
         key: anvil-downloads-${{ steps.key.outputs.key }}
         restore-keys: anvil-downloads-${{ steps.key.outputs.scope }}-
 
-    # A workspace snapshot is kept for every server configuration a run started. Restoring them only from the same
-    # key keeps snapshots of configurations that no longer exist out of the cache.
+    # A workspace snapshot is kept for every server configuration a run started, and Anvil only uses one that fits. A
+    # run that saves nothing may therefore start from an older cache and prepare what it is missing.
     - name: Restore workspaces
       id: restore-workspaces
       if: steps.key.outputs.read-only == 'true'
@@ -88,7 +88,10 @@ runs:
       with:
         path: ${{ inputs.directory }}/workspaces
         key: anvil-workspaces-${{ steps.key.outputs.key }}
+        restore-keys: anvil-workspaces-${{ steps.key.outputs.scope }}-
 
+    # A run that saves starts empty under a new key, which keeps snapshots of configurations that no longer exist out
+    # of the cache.
     - name: Restore and save workspaces
       id: cache-workspaces
       if: steps.key.outputs.read-only != 'true'

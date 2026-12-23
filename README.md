@@ -47,8 +47,9 @@ It keeps two caches:
 - **Downloads**: server distributions, protocol libraries and Java runtimes. A run whose build files changed starts
   from the latest older cache and only downloads what is new.
 - **Workspaces**: the prepared server files Anvil copies into every process, such as Paper's patched server and
-  libraries. They depend on the exact configuration, so they are only restored from a cache of the same key and
-  start empty after a change to the key files.
+  libraries, and the folders your scenarios keep with `WorkspaceCache`. A run whose build files changed and that only
+  reads the cache starts from the latest older one and prepares what is missing. A run that writes the cache starts
+  empty, so files of servers you no longer use do not pile up.
 
 Login accounts, ports, locks and Docker images are never cached.
 
