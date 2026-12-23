@@ -1,4 +1,4 @@
-// The project the checks run through the actions: one Paper server that one player joins.
+// The tests the checks run through the actions: one Paper server that one player joins.
 pluginManagement {
     repositories {
         gradlePluginPortal()
@@ -35,4 +35,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "anvil-actions-check"
+rootProject.name = "anvil-actions-tests"

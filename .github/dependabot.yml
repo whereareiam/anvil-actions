@@ -13,8 +13,10 @@ updates:
     labels:
       - "dependencies"
 
+  # The Gradle wrapper and the libraries of the tests. GitHub refuses such updates for files under .github, so the
+  # tests lie outside it.
   - package-ecosystem: "gradle"
-    directory: "/.github/check"
+    directory: "/tests"
     schedule:
       interval: "weekly"
     commit-message:

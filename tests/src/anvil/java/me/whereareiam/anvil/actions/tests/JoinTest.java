@@ -1,4 +1,4 @@
-package me.whereareiam.anvil.actions.check;
+package me.whereareiam.anvil.actions.tests;
 
 import me.whereareiam.anvil.api.player.SimulatedPlayer;
 import me.whereareiam.anvil.api.scenario.ScenarioContext;

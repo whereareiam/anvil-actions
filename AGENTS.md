@@ -12,8 +12,8 @@ whereareiam, so they stay independent of how a project builds: they never set up
 |---|---|
 | `setup/` | Restores and saves Anvil's cache directory: downloads with fallback to older caches, workspaces only from the same key |
 | `report/` | Uploads test results and the console logs of failed scenarios |
-| `.github/check/` | The project the checks run: one Paper server that one player joins |
-| `.github/workflows/reusable-check.yml` | Lints the workflows and scripts, and runs the check project through both actions, once with an empty cache and once with the cache the first run saved |
+| `tests/` | The project the checks run: one Paper server that one player joins |
+| `.github/workflows/reusable-check.yml` | Lints the workflows and scripts, and runs the tests through both actions, once with an empty cache and once with the cache the first run saved |
 | `README.md` | Usage, inputs and outputs of every action |
 
 Each action is a folder with an `action.yml`; logic longer than a few lines goes into a script beside it.
@@ -30,9 +30,10 @@ Each action is a folder with an `action.yml`; logic longer than a few lines goes
 
 ## Checks
 
-`reusable-check.yml` runs on every pull request and before a release. The check project runs on the Anvil build in
-`ANVIL_VERSION`; move it forward when the actions need a newer Anvil. It only uses a small part of Anvil on purpose,
-so it fails because of the actions rather than because of a scenario.
+`reusable-check.yml` runs on every pull request and before a release. The tests run on the Anvil build in
+`ANVIL_VERSION`; move it forward when the actions need a newer Anvil. They only use a small part of Anvil on purpose,
+so they fail because of the actions rather than because of a scenario. Dependabot updates their Gradle wrapper and
+the libraries in `tests/gradle/libs.versions.toml`.
 
 Run `actionlint` and `shellcheck setup/*.sh .github/scripts/*.sh` locally before pushing.
 
