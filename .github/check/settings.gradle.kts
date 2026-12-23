@@ -19,12 +19,11 @@ pluginManagement.resolutionStrategy.eachPlugin {
 
 dependencyResolutionManagement {
     versionCatalogs {
-        create("libs") {
+        // Anvil's modules follow the version of its plugins above. Every other library belongs in
+        // gradle/libs.versions.toml, where Dependabot reads it.
+        create("anvilModules") {
             version("anvil", anvilVersion)
-            version("junit", "6.1.3")
-            library("anvil-protocol-mcprotocol", "me.whereareiam.anvil", "protocol-mcprotocol").versionRef("anvil")
-            library("junit-jupiter", "org.junit.jupiter", "junit-jupiter").versionRef("junit")
-            library("junit-platform", "org.junit.platform", "junit-platform-launcher").versionRef("junit")
+            library("protocol-mcprotocol", "me.whereareiam.anvil", "protocol-mcprotocol").versionRef("anvil")
         }
     }
 
